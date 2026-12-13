@@ -1,8 +1,8 @@
 /* Cítrics i Hort de la Ribera · catálogo y cesta (proyecto académico) */
 (function(){
   var PRODUCTOS = [
-    { id: 'prueba', nombre: 'Cesta de prueba', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una cesta S de fruta y verdura para conocernos, sin compromiso. Una por cliente, en tu primer pedido.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'Pruébala · −3 €', selloNaranja: true, destacado: true, sub: false, sinOferta: true, unica: true, precioAntes: 18, etiqueta: 'primer pedido',
-      tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 15 }] },
+    { id: 'prueba', nombre: 'Cesta de bienvenida', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una cesta S de 5 kg de fruta y verdura para conocernos, sin compromiso. Una por cliente, en tu primer pedido.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'Bienvenida · −33 %', selloNaranja: true, destacado: true, sub: false, sinOferta: true, unica: true, precioAntes: 18, etiqueta: 'primer pedido',
+      tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 12 }] },
     { id: 'citricos', nombre: 'Cesta de cítricos', cat: 'citricos', catNombre: 'Cítricos', desc: 'Naranja navelina y mandarina clemenules, para zumo y mesa.', img: 'img/prod_citricos.jpg', alt: 'Caja de cartón con naranjas y mandarinas con hojas', sello: 'En temporada', destacado: true, sub: true,
       tamanos: [{ id: '5', label: '5 kg', precio: 16 }, { id: '10', label: '10 kg', precio: 28 }, { id: '15', label: '15 kg', precio: 38 }] },
     { id: 'caqui', nombre: 'Cesta de caqui', cat: 'caqui', catNombre: 'Caqui', desc: 'Caqui de la Ribera, cogido cuando está en su punto.', img: 'img/prod_caqui.jpg', alt: 'Caja de cartón llena de caquis maduros', sello: 'Últimas semanas', selloNaranja: true, destacado: true, sub: true,
@@ -11,8 +11,14 @@
       tamanos: [{ id: '4', label: '4 kg', precio: 15 }, { id: '8', label: '8 kg', precio: 26 }] },
     { id: 'temporada', nombre: 'Cesta de temporada', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una mezcla de fruta y verdura de lo que da el campo. La más pedida.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'La favorita', selloNaranja: true, destacado: true, sub: true,
       tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 18 }, { id: 'M', label: 'M · 8 kg', precio: 25 }, { id: 'L', label: 'L · 12 kg', precio: 32 }] },
-    { id: 'navidad', nombre: 'Caja de Reyes de la Ribera', cat: 'regalos', catNombre: 'Regalos', desc: 'Naranjas, mandarinas, caqui, miel y mermelada de naranja en caja de madera. Llega antes del 5 de enero.', img: 'img/prod_navidad.jpg', alt: 'Caja de madera con naranjas, caquis, miel y mermelada', sello: 'Edición Reyes', destacado: true, sub: false,
+    { id: 'navidad', nombre: 'Caja de Reyes de la Ribera', cat: 'regalos', catNombre: 'Regalos', desc: 'Naranjas, mandarinas, caqui, miel y mermelada de naranja en caja de madera. Llega antes del 5 de enero.', img: 'img/prod_navidad.jpg', alt: 'Caja de madera con naranjas, caquis, miel y mermelada', sello: 'Edición Reyes', sinOferta: true, destacado: true, sub: false,
       tamanos: [{ id: 'U', label: 'Caja regalo', precio: 35 }] },
+    { id: 'gourmet', nombre: 'Cesta Gourmet de la Ribera', cat: 'regalos', catNombre: 'Regalos', desc: 'Naranjas recién cogidas, aceite de oliva virgen extra y un vino de la D.O. Valencia, en caja de madera.', img: 'img/prod_gourmet.jpg', alt: 'Caja de madera con naranjas, una botella de aceite de oliva y una de vino tinto', sello: 'Con productores vecinos', destacado: false, sub: false, sinOferta: true,
+      tamanos: [{ id: 'U', label: 'Caja regalo', precio: 39 }] },
+    { id: 'esmorzaret', nombre: 'Cesta Esmorzaret', cat: 'regalos', catNombre: 'Regalos', desc: 'El almuerzo valenciano: naranjas para zumo, miel de azahar, mermelada de naranja y pan de pueblo.', img: 'img/prod_esmorzaret.jpg', alt: 'Caja de madera con naranjas, un pan de hogaza, un tarro de miel y otro de mermelada de naranja', sello: 'Sabores valencianos', selloNaranja: true, destacado: false, sub: false, sinOferta: true,
+      tamanos: [{ id: 'U', label: 'Caja regalo', precio: 29 }] },
+    { id: 'brindis', nombre: 'Cesta Brindis', cat: 'regalos', catNombre: 'Regalos', desc: 'Mandarinas de la Ribera, una botella de cava y turrón. Para celebrar en casa o regalar en la empresa.', img: 'img/prod_brindis.jpg', alt: 'Caja de madera con mandarinas, una botella de cava y turrón', sello: 'Para celebrar', destacado: false, sub: false, sinOferta: true,
+      tamanos: [{ id: 'U', label: 'Caja regalo', precio: 34 }] },
     { id: 'apadrina', nombre: 'Apadrina un naranjo', cat: 'regalos', catNombre: 'Regalos', desc: 'Un año de tu árbol: fotos por WhatsApp, su cosecha en casa (15–20 kg estimados) y un día de recogida en la finca.', img: 'img/naranjo.jpg', alt: 'Naranjo cargado de fruta con un cartel de madera colgado', sello: 'Regalo con sentido', destacado: false, sub: false, sinOferta: true, etiqueta: 'al año',
       tamanos: [{ id: 'A', label: 'Cuota anual', precio: 70 }] }
   ];
@@ -33,7 +39,7 @@
     return '<article class="producto" data-id="' + p.id + '" data-cat="' + p.cat + '" data-tam="' + t.id + '" data-cant="1">' +
       '<div class="foto-prod"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy"><span class="sello-prod' + (p.selloNaranja ? ' naranja' : '') + '">' + p.sello + '</span></div>' +
       '<div class="cuerpo"><span class="cat">' + p.catNombre + '</span><h3>' + p.nombre + '</h3><p class="desc">' + p.desc + '</p>' + tams +
-      '<p class="precio-prod"></p><p class="entrega">' + icoCamion + 'Recogido tras tu pedido · llega el viernes</p>' +
+      '<p class="precio-prod"></p><p class="entrega">' + icoCamion + (p.id === 'apadrina' ? 'Cosecha en casa en invierno' : 'Recogido tras tu pedido · llega el viernes') + '</p>' +
       '<div class="compra">' + (p.unica ? '<p class="una-por-cliente">1 por cliente</p>' : '<div class="cantidad-sel"><button type="button" class="menos" aria-label="Quitar uno">−</button><output>1</output><button type="button" class="mas" aria-label="Añadir uno">+</button></div>') +
       '<button type="button" class="btn btn-verde anadir">Añadir</button></div></div></article>';
   }
@@ -46,8 +52,8 @@
   var contenedores = document.querySelectorAll('[data-productos]');
   contenedores.forEach(function(c){
     var modo = c.getAttribute('data-productos');
-    var lista = modo === 'destacados' ? PRODUCTOS.filter(function(p){ return p.destacado; }) : PRODUCTOS;
-    c.innerHTML = lista.map(tarjeta).join('') + '<p class="sin-resultados" hidden>No hemos encontrado nada con esa búsqueda. Prueba con «naranja», «caqui» o «regalo».</p>';
+    var lista = modo === 'destacados' ? PRODUCTOS.filter(function(p){ return p.destacado; }) : modo === 'regalos' ? PRODUCTOS.filter(function(p){ return p.cat === 'regalos'; }) : PRODUCTOS.filter(function(p){ return p.cat !== 'regalos'; });
+    c.innerHTML = lista.map(tarjeta).join('') + '<p class="sin-resultados" hidden>No hemos encontrado nada con esa búsqueda. Prueba con «naranja», «caqui» o «huerta». Los regalos están en <a href="regalos.html">Regalos</a>.</p>';
   });
   function pintarTodosLosPrecios(){ document.querySelectorAll('.producto').forEach(pintarPrecio); }
 
@@ -65,7 +71,7 @@
     else if (e.target.closest('.anadir')){
       var clave = card.getAttribute('data-id') + '|' + card.getAttribute('data-tam');
       var pa = buscar(card.getAttribute('data-id'));
-      if (pa.unica && estado.lineas[clave]){ aviso('Solo una cesta de prueba por cliente'); abrirCesta(); return; }
+      if (pa.unica && estado.lineas[clave]){ aviso('Solo una cesta de bienvenida por cliente'); abrirCesta(); return; }
       estado.lineas[clave] = pa.unica ? 1 : (estado.lineas[clave] || 0) + cant;
       if (out){ card.setAttribute('data-cant', 1); out.textContent = 1; }
       pintarCesta(); aviso('Añadido a tu cesta'); abrirCesta();
@@ -146,7 +152,7 @@
     var item = e.target.closest('.cesta-item'); if (!item) return;
     var clave = item.getAttribute('data-clave');
     if (e.target.classList.contains('quitar-uno')){ estado.lineas[clave]--; if (estado.lineas[clave] < 1) delete estado.lineas[clave]; }
-    if (e.target.classList.contains('agregar-uno')){ if (buscar(clave.split('|')[0]).unica){ aviso('Solo una cesta de prueba por cliente'); return; } estado.lineas[clave]++; }
+    if (e.target.classList.contains('agregar-uno')){ if (buscar(clave.split('|')[0]).unica){ aviso('Solo una cesta de bienvenida por cliente'); return; } estado.lineas[clave]++; }
     if (e.target.classList.contains('eliminar')){ delete estado.lineas[clave]; }
     pintarCesta();
   });

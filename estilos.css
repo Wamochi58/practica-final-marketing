@@ -659,3 +659,10 @@ h1,h2,h3{overflow-wrap:break-word}
 
 .precio-prod s.antes{font-family:var(--sans);font-size:17px;color:var(--suave);font-weight:500;margin-right:4px}
 .una-por-cliente{margin:0;font-size:14px;font-weight:700;color:var(--oxido);background:var(--melocoton-claro);border-radius:999px;padding:8px 14px}
+
+.portada-v3 .imagen{position:relative}
+.sello-promo{position:absolute;top:-18px;left:-18px;z-index:2;width:96px;height:96px;font-size:24px}
+.filtro-enlace{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:2px solid var(--borde);font-weight:700;text-decoration:none;color:var(--oxido)}
+.regalos-empresas{background:var(--papel);border:2px solid var(--naranja);border-radius:20px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:36px}
+.regalos-empresas p{margin:0;max-width:640px}
+@media (max-width:600px){.sello-promo{width:72px;height:72px;font-size:18px;top:-10px;left:-6px}}
