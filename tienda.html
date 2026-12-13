@@ -65,11 +65,12 @@
       <div class="filtros" role="group" aria-label="Filtrar por categoría">
         <button type="button" data-cat="todos">Todo</button><button type="button" data-cat="citricos">Cítricos</button><button type="button" data-cat="caqui">Caqui</button><button type="button" data-cat="huerta">Huerta</button><button type="button" data-cat="temporada">Cestas mixtas</button><button type="button" data-cat="regalos">Regalos</button>
       </div>
-      <div class="frecuencia" role="group" aria-label="Frecuencia de compra"><button type="button" data-sub="0" aria-pressed="true">Una vez</button><button type="button" data-sub="1" aria-pressed="false">Cada 15 días · −10 %</button></div>
+      <div class="frecuencia" role="group" aria-label="Frecuencia de compra"><button type="button" data-sub="0" aria-pressed="true">Una vez</button><button type="button" data-sub="1" aria-pressed="false">Suscripción · −10 %</button></div>
     </div>
+    <p class="nota-suscripcion"><b>Suscripción de temporada, de noviembre a mayo:</b> eliges cada 2 o cada 4 semanas y puedes saltar, cambiar o pausar una entrega antes del cobro. ¿Primera vez? Empieza con la <a href="tienda.html?q=prueba">cesta de prueba</a>.</p>
     <p class="resultado" id="resultado" aria-live="polite"></p>
     <div class="productos" data-productos="todos"></div>
-    <p class="letra-pequena">Envío gratis en Valencia y su área metropolitana. Fuera de la provincia, suplemento de envío. La suscripción no se aplica a la Caja Navidad. Precios orientativos.</p>
+    <p class="letra-pequena">Envío gratis en Valencia y su área metropolitana. Fuera de la provincia, suplemento de envío. La suscripción y la oferta de 2 cestas no se aplican a la Caja de Reyes, la cesta de prueba ni al apadrinamiento. Precios orientativos.</p>
   </div>
 </section>
 <section class="ventajas" aria-label="Por qué comprarnos">
@@ -81,10 +82,10 @@
   </div>
 </section>
 
-<section class="banda-app" aria-label="La app">
+<section class="banda-app" aria-label="Apadrina un naranjo">
   <div class="wrap">
-    <div class="texto"><p class="eyebrow">La app de Cítrics i Hort</p><h2>¿Mejor desde el móvil?</h2><p>Con la app repites tu pedido, sigues tu reparto y te enteras antes que nadie de lo que sale del campo.</p></div>
-    <div class="botones"><a class="btn btn-verde" href="app.html">Descargar la app</a><a class="btn btn-borde" href="https://wa.me/34600000000" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+    <div class="texto"><p class="eyebrow">Apadrina un naranjo</p><h2>Un árbol de la Ribera con tu nombre</h2><p>Sigue tu naranjo con fotos todo el año, recibe su cosecha en casa y ven un día a recogerla con nosotros. También es un regalo de Reyes con sentido.</p></div>
+    <div class="botones"><a class="btn btn-verde" href="apadrina.html">Apadrinar un naranjo</a><a class="btn btn-borde" href="tienda.html?q=prueba">Probar una cesta</a></div>
   </div>
 </section>
 </main>
@@ -97,7 +98,7 @@
       <a href="tel:+34600000000">+34 600 00 00 00</a><a href="mailto:hola@citricsihort.es">hola@citricsihort.es</a>
       <a class="btn btn-naranja" style="display:inline-block;margin-top:10px;color:#14261B" href="https://wa.me/34600000000" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
-    <div class="col"><h4>Tienda</h4><a href="tienda.html?cat=citricos">Cítricos</a><a href="tienda.html?cat=caqui">Caqui</a><a href="tienda.html?cat=huerta">Huerta</a><a href="tienda.html?cat=temporada">Cestas mixtas</a><a href="tienda.html?cat=regalos">Regalos</a></div>
+    <div class="col"><h4>Tienda</h4><a href="tienda.html?cat=citricos">Cítricos</a><a href="tienda.html?cat=caqui">Caqui</a><a href="tienda.html?cat=huerta">Huerta</a><a href="tienda.html?cat=temporada">Cestas mixtas</a><a href="tienda.html?cat=regalos">Regalos</a><a href="apadrina.html">Apadrina un naranjo</a></div>
     <div class="col"><h4>Nosotros</h4><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#historia">Nuestra historia</a><a href="blog.html">Blog y recetas</a><a href="fruterias.html">Para fruterías</a><a href="app.html">La app</a><a href="#contacto">Instagram y TikTok · @citricsihort</a></div>
     <div class="col"><h4>Ayuda</h4><a href="index.html#preguntas">Envíos y entregas</a><a href="index.html#preguntas">Cambios y devoluciones</a><a href="index.html#preguntas">Preguntas frecuentes</a><a href="#contacto">Aviso legal y privacidad</a>
       <div class="pagos" aria-label="Formas de pago"><span>Visa</span><span>Mastercard</span><span>Bizum</span><span>PayPal</span></div></div>
@@ -111,7 +112,7 @@
       <h2 id="cesta-titulo">Mi cesta</h2>
       <button class="cesta-cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar cesta">×</button>
     </div>
-    <div class="cesta-aviso"><span class="aviso-sello">−10 %</span><p><strong>Oferta de la Ribera</strong>Llévate 2 cestas o más y te descontamos un 10 % en todo el pedido. No se acumula con la suscripción.</p></div>
+    <div class="cesta-aviso"><span class="aviso-sello">−10 %</span><p><strong>Oferta de la Ribera</strong>Llévate 2 cestas o más y te descontamos un 10 % en ellas. No se acumula con la suscripción ni con la cesta de prueba.</p></div>
     <div class="cesta-lista" id="cesta-lista"></div>
     <div class="cesta-pie">
       <div class="cesta-ahorro" id="cesta-ahorro" hidden><span>Te ahorras con la oferta</span><span id="cesta-ahorro-valor">0,00 €</span></div>

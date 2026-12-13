@@ -1,6 +1,8 @@
 /* Cítrics i Hort de la Ribera · catálogo y cesta (proyecto académico) */
 (function(){
   var PRODUCTOS = [
+    { id: 'prueba', nombre: 'Cesta de prueba', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una cesta S de fruta y verdura para conocernos, sin compromiso. Si te gusta, te suscribes.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'Pruébala', selloNaranja: true, destacado: true, sub: false, sinOferta: true,
+      tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 15 }] },
     { id: 'citricos', nombre: 'Cesta de cítricos', cat: 'citricos', catNombre: 'Cítricos', desc: 'Naranja navelina y mandarina clemenules, para zumo y mesa.', img: 'img/prod_citricos.jpg', alt: 'Caja de cartón con naranjas y mandarinas con hojas', sello: 'En temporada', destacado: true, sub: true,
       tamanos: [{ id: '5', label: '5 kg', precio: 16 }, { id: '10', label: '10 kg', precio: 28 }, { id: '15', label: '15 kg', precio: 38 }] },
     { id: 'caqui', nombre: 'Cesta de caqui', cat: 'caqui', catNombre: 'Caqui', desc: 'Caqui de la Ribera, cogido cuando está en su punto.', img: 'img/prod_caqui.jpg', alt: 'Caja de cartón llena de caquis maduros', sello: 'Últimas semanas', selloNaranja: true, destacado: true, sub: true,
@@ -9,8 +11,10 @@
       tamanos: [{ id: '4', label: '4 kg', precio: 15 }, { id: '8', label: '8 kg', precio: 26 }] },
     { id: 'temporada', nombre: 'Cesta de temporada', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una mezcla de fruta y verdura de lo que da el campo. La más pedida.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'La favorita', selloNaranja: true, destacado: true, sub: true,
       tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 18 }, { id: 'M', label: 'M · 8 kg', precio: 25 }, { id: 'L', label: 'L · 12 kg', precio: 32 }] },
-    { id: 'navidad', nombre: 'Caja Navidad de la Ribera', cat: 'regalos', catNombre: 'Regalos', desc: 'Naranjas, mandarinas, caqui, miel y mermelada de naranja en caja de madera.', img: 'img/prod_navidad.jpg', alt: 'Caja de madera con naranjas, caquis, miel y mermelada', sello: 'Edición Navidad', destacado: true, sub: false,
-      tamanos: [{ id: 'U', label: 'Caja regalo', precio: 35 }] }
+    { id: 'navidad', nombre: 'Caja de Reyes de la Ribera', cat: 'regalos', catNombre: 'Regalos', desc: 'Naranjas, mandarinas, caqui, miel y mermelada de naranja en caja de madera. Llega antes del 5 de enero.', img: 'img/prod_navidad.jpg', alt: 'Caja de madera con naranjas, caquis, miel y mermelada', sello: 'Edición Reyes', destacado: true, sub: false,
+      tamanos: [{ id: 'U', label: 'Caja regalo', precio: 35 }] },
+    { id: 'apadrina', nombre: 'Apadrina un naranjo', cat: 'regalos', catNombre: 'Regalos', desc: 'Un año de tu árbol: fotos por WhatsApp, su cosecha en casa (15–20 kg estimados) y un día de recogida en la finca.', img: 'img/naranjo.jpg', alt: 'Naranjo cargado de fruta con un cartel de madera colgado', sello: 'Regalo con sentido', destacado: false, sub: false, sinOferta: true, etiqueta: 'al año',
+      tamanos: [{ id: 'A', label: 'Cuota anual', precio: 70 }] }
   ];
   var UMBRAL = 2, CLAVE = 'citricsCesta3';
   var estado = { lineas: {}, sub: false };
@@ -36,7 +40,7 @@
   function pintarPrecio(card){
     var p = buscar(card.getAttribute('data-id'));
     var t = p.tamanos.filter(function(x){ return x.id === card.getAttribute('data-tam'); })[0];
-    var etiqueta = p.sub ? (estado.sub ? 'cada 15 días' : 'una vez') : 'precio final';
+    var etiqueta = p.etiqueta || (p.sub ? (estado.sub ? 'en suscripción' : 'una vez') : 'precio final');
     card.querySelector('.precio-prod').innerHTML = fmt(precioUnidad(p, t)) + ' <small>' + etiqueta + '</small>';
   }
   var contenedores = document.querySelectorAll('[data-productos]');
@@ -100,8 +104,9 @@
   var listaCesta = document.getElementById('cesta-lista');
   function pintarCesta(){
     var claves = Object.keys(estado.lineas), total = 0, ahorro = 0, unidades = 0;
-    claves.forEach(function(c){ unidades += estado.lineas[c]; });
-    var oferta = !estado.sub && unidades >= UMBRAL;
+    var unidadesOferta = 0;
+    claves.forEach(function(c){ var pp = buscar(c.split('|')[0]); unidades += estado.lineas[c]; if (pp && !pp.sinOferta) unidadesOferta += estado.lineas[c]; });
+    var oferta = !estado.sub && unidadesOferta >= UMBRAL;
     if (!claves.length){
       listaCesta.innerHTML = '<p class="cesta-vacia">Tu cesta está vacía.<br><a href="tienda.html">Ver las cestas de esta semana</a></p>';
     } else {
@@ -109,18 +114,20 @@
         var partes = clave.split('|'), p = buscar(partes[0]); if (!p) return '';
         var t = p.tamanos.filter(function(x){ return x.id === partes[1]; })[0];
         var cant = estado.lineas[clave];
-        var normal = precioUnidad(p, t), final = normal * (oferta ? 0.9 : 1);
+        var conOferta = oferta && !p.sinOferta;
+        var normal = precioUnidad(p, t), final = normal * (conOferta ? 0.9 : 1);
         total += final * cant; ahorro += (normal - final) * cant;
-        var precioHtml = oferta ? '<span class="precio-item"><s>' + fmt(normal) + '</s><b>' + fmt(final) + '</b></span>' : '<span class="precio-item">' + fmt(final) + '</span>';
+        var precioHtml = conOferta ? '<span class="precio-item"><s>' + fmt(normal) + '</s><b>' + fmt(final) + '</b></span>' : '<span class="precio-item">' + fmt(final) + '</span>';
         var nombre = p.nombre + (p.tamanos.length > 1 ? ' · ' + t.label : '');
-        return '<div class="cesta-item' + (oferta ? ' con-oferta' : '') + '" data-clave="' + clave + '"><strong>' + nombre + '</strong>' + precioHtml +
-          '<span class="cantidad">Cantidad: ' + cant + (p.sub && estado.sub ? ' · cada 15 días' : '') + '</span>' +
+        return '<div class="cesta-item' + (conOferta ? ' con-oferta' : '') + '" data-clave="' + clave + '"><strong>' + nombre + '</strong>' + precioHtml +
+          '<span class="cantidad">Cantidad: ' + cant + (p.sub && estado.sub ? ' · en suscripción' : '') + '</span>' +
           '<div class="cesta-controles"><button type="button" class="quitar-uno" aria-label="Quitar una unidad de ' + nombre + '">−</button><button type="button" class="agregar-uno" aria-label="Añadir una unidad de ' + nombre + '">+</button><button type="button" class="eliminar" aria-label="Eliminar ' + nombre + ' de la cesta">Eliminar</button></div></div>';
       }).join('');
       var bloque;
       if (estado.sub) bloque = '<div class="cesta-oferta pendiente"><span>Con la suscripción ya tienes un 10 % menos. La oferta de 2 cestas no se acumula.</span></div>';
-      else if (oferta) bloque = '<div class="cesta-oferta aplicada"><span class="aviso-sello mini">−10 %</span><span>¡Oferta aplicada! Te ahorras ' + fmt(ahorro) + ' en todo el pedido</span></div>';
-      else bloque = '<div class="cesta-oferta pendiente"><span>Añade ' + (UMBRAL - unidades) + ' cesta más y ahorra un 10 % en todo el pedido</span><div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="' + UMBRAL + '" aria-valuenow="' + unidades + '" aria-label="Cestas para la oferta"><span style="width:' + (unidades / UMBRAL * 100) + '%"></span></div></div>';
+      else if (oferta) bloque = '<div class="cesta-oferta aplicada"><span class="aviso-sello mini">−10 %</span><span>¡Oferta aplicada! Te ahorras ' + fmt(ahorro) + ' en tus cestas</span></div>';
+      else if (unidadesOferta === 0) bloque = '';
+      else bloque = '<div class="cesta-oferta pendiente"><span>Añade ' + (UMBRAL - unidadesOferta) + ' cesta más y ahorra un 10 % en tus cestas</span><div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="' + UMBRAL + '" aria-valuenow="' + unidadesOferta + '" aria-label="Cestas para la oferta"><span style="width:' + (unidadesOferta / UMBRAL * 100) + '%"></span></div></div>';
       listaCesta.innerHTML = bloque + filas;
     }
     document.getElementById('cesta-total').textContent = fmt(total);
@@ -129,7 +136,7 @@
     document.querySelectorAll('[data-cesta-unidades]').forEach(function(el){ el.textContent = unidades; el.hidden = unidades === 0; });
     document.querySelectorAll('[data-cesta-total]').forEach(function(el){ el.textContent = fmt(total); });
     var resumen = claves.map(function(clave){ var pr = clave.split('|'), p = buscar(pr[0]); return estado.lineas[clave] + ' x ' + p.nombre + ' (' + p.tamanos.filter(function(x){ return x.id === pr[1]; })[0].label + ')'; }).join(', ');
-    var texto = 'Bon dia! Quiero hacer este pedido: ' + (resumen || '—') + '. Total orientativo: ' + fmt(total) + (estado.sub ? ' (cada 15 días)' : '');
+    var texto = 'Bon dia! Quiero hacer este pedido: ' + (resumen || '—') + '. Total orientativo: ' + fmt(total) + (estado.sub ? ' (en suscripción, cada 2 o 4 semanas)' : '');
     document.getElementById('pedir-cesta').href = 'https://wa.me/34600000000?text=' + encodeURIComponent(texto);
     guardar();
   }

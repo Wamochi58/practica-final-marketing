@@ -621,10 +621,38 @@ h1,h2,h3{overflow-wrap:break-word}
 .articulo h2{font-size:28px;margin:34px 0 10px}
 .articulo p,.articulo li{font-size:18px}
 .articulo ul{padding-left:22px}.articulo li{margin:8px 0}
-.nota{background:var(--melocoton-claro);border-radius:14px;padding:14px 18px;color:var(--oxido-osc)}
+.articulo .nota{background:var(--melocoton-claro);border-radius:14px;padding:14px 18px;color:var(--oxido-osc)}
 .art-cta{margin:40px 0 10px;background:var(--papel);border:2px solid var(--naranja);border-radius:20px;padding:22px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .art-cta p{margin:0;max-width:440px}
 .mas-articulos h2{font-size:32px;margin-bottom:22px}
 .mas-articulos .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.blog-grid,.mas-articulos .blog-grid{grid-template-columns:1fr 1fr}.recetario-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.blog-grid,.mas-articulos .blog-grid{grid-template-columns:1fr}.tarjeta-receta{transform:none}}
+
+/* ---------- Suscripción, apadrina y app ---------- */
+.nota-suscripcion{margin:14px 0 0;font-size:15px;color:var(--suave)}
+.nota-suscripcion b{color:var(--verde-osc)}
+.apa-hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:56px}
+.apa-hero h1{font-size:clamp(36px,5vw,58px);margin:8px 0 14px}
+.apa-hero .intro{font-size:19px}
+.apa-hero .foto{width:100%;aspect-ratio:4/5;object-fit:cover}
+.precio-grande{font-family:var(--serif);font-size:44px;color:var(--verde-osc);margin:6px 0 2px}
+.precio-grande small{font-family:var(--sans);font-size:17px;color:var(--suave)}
+.apa-pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.apa-paso{background:var(--papel);border:1px solid var(--borde);border-radius:18px;padding:22px}
+.apa-paso .numero{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--naranja);color:#14261B;font-weight:800;margin-bottom:10px}
+.apa-paso h3{font-size:22px;margin-bottom:6px}.apa-paso p{margin:0}
+.condiciones{background:var(--verde);color:var(--crema);padding:64px 0}
+.condiciones h2{color:var(--crema);font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+.condiciones ul{columns:2;column-gap:48px;padding-left:20px;margin:0}
+.condiciones li{margin:0 0 12px;break-inside:avoid}
+.condiciones li b{color:var(--melocoton)}
+.app-galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.app-galeria figure{margin:0;text-align:center}
+.app-galeria img{width:100%;border-radius:28px;border:8px solid var(--verde-osc);display:block}
+.app-galeria figcaption{margin-top:10px;font-weight:700;color:var(--verde-osc)}
+.chip-pronto{display:inline-block;background:var(--naranja);color:#14261B;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.mercado-lista{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.mercado-lista li{background:var(--melocoton-claro);color:var(--oxido-osc);font-weight:700;border-radius:999px;padding:8px 16px}
+@media (max-width:900px){.apa-hero .wrap{grid-template-columns:1fr}.apa-pasos{grid-template-columns:1fr 1fr}.app-galeria{grid-template-columns:1fr 1fr}.condiciones ul{columns:1}}
+@media (max-width:560px){.apa-pasos{grid-template-columns:1fr}}
