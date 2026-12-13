@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta · Cítrics i Hort de la Ribera</title>
+<meta name="description" content="Crea tu cuenta en Cítrics i Hort de la Ribera para repetir pedidos, gestionar tu suscripción y guardar tu dirección.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..700&family=DM+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="anuncio">Envío gratis en Valencia y su área<span class="extra">✦</span><span class="extra" style="color:inherit;margin:0">Recogido del árbol después de tu pedido</span><span>✦</span>Pedidos hasta el miércoles, reparto el viernes</div>
+<header class="cab">
+  <div class="cab-top">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="img/logo_horizontal.png" alt="Cítrics i Hort de la Ribera · Inicio"></a>
+      <form class="buscador" action="tienda.html" role="search">
+        <label class="sr" for="q" style="position:absolute;left:-9999px">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Busca naranjas, caqui, cestas…">
+        <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <div class="acciones">
+        <a class="accion" href="https://wa.me/34600000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="accion-texto">¿Dudas?<small>WhatsApp</small></span></a>
+        <a class="accion activo-cuenta" href="cuenta.html" data-enlace-cuenta aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="accion-texto">Mi cuenta</span></a>
+        <button class="accion accion-cesta" type="button" data-abrir-cesta aria-label="Abrir mi cesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-2 10H6z"/><path d="M9 10l3-6 3 6"/></svg><span class="burbuja" data-cesta-unidades>0</span><span class="total" data-cesta-total>0,00 €</span></button>
+        <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
+    </div>
+  </div>
+  <nav class="cab-nav" id="menu" aria-label="Menú principal">
+    <div class="wrap">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="tienda.html?cat=citricos">Cítricos</a>
+      <a href="tienda.html?cat=caqui">Caqui</a>
+      <a href="tienda.html?cat=huerta">Huerta</a>
+      <a href="tienda.html?cat=temporada">Cestas mixtas</a>
+      <a href="tienda.html?cat=regalos">Regalos</a>
+      <a href="quienes-somos.html" class="sep">Quiénes somos</a>
+      <a href="blog.html">Blog</a>
+      <a href="app.html">La app</a>
+      <a href="fruterias.html">Para fruterías</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="cuenta-intro">
+  <div class="wrap">
+    <p class="miga"><a href="index.html">Inicio</a> › Mi cuenta</p>
+    <h1 id="cuenta-titulo">Mi cuenta</h1>
+  </div>
+</section>
+
+<section class="cuenta" aria-labelledby="cuenta-titulo">
+  <div class="wrap cuenta-grid">
+
+    <div class="cuenta-panel" id="panel-acceso">
+      <div class="pestanas" role="tablist" aria-label="Acceso">
+        <button type="button" role="tab" id="tab-registro" aria-controls="form-registro" aria-selected="true">Crear cuenta</button>
+        <button type="button" role="tab" id="tab-entrar" aria-controls="form-entrar" aria-selected="false">Ya tengo cuenta</button>
+      </div>
+
+      <form class="formulario" id="form-registro" role="tabpanel" aria-labelledby="tab-registro" novalidate>
+        <p class="form-intro">Bon dia! Crea tu cuenta para repetir pedidos, gestionar tu suscripción y guardar tu dirección.</p>
+        <div class="fila-2">
+          <div class="campo"><label for="r-nombre">Nombre</label><input id="r-nombre" name="nombre" autocomplete="given-name" required></div>
+          <div class="campo"><label for="r-apellidos">Apellidos</label><input id="r-apellidos" name="apellidos" autocomplete="family-name" required></div>
+        </div>
+        <div class="campo"><label for="r-email">Correo electrónico</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="r-tel">Teléfono <span class="opcional">(para avisarte del reparto)</span></label><input id="r-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +]{9,15}"></div>
+        <div class="fila-2">
+          <div class="campo"><label for="r-pass">Contraseña</label><input id="r-pass" name="pass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="r-pass-ayuda"><small id="r-pass-ayuda">Mínimo 8 caracteres.</small></div>
+          <div class="campo"><label for="r-pass2">Repite la contraseña</label><input id="r-pass2" name="pass2" type="password" autocomplete="new-password" required></div>
+        </div>
+        <fieldset class="grupo">
+          <legend>Dirección de entrega</legend>
+          <div class="campo"><label for="r-dir">Calle y número</label><input id="r-dir" name="direccion" autocomplete="street-address" required></div>
+          <div class="fila-2">
+            <div class="campo"><label for="r-cp">Código postal</label><input id="r-cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="r-cp-ayuda"><small id="r-cp-ayuda" aria-live="polite"></small></div>
+            <div class="campo"><label for="r-ciudad">Población</label><input id="r-ciudad" name="ciudad" autocomplete="address-level2" required></div>
+          </div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend>¿Cómo quieres recibir tus cestas?</legend>
+          <label class="opcion-radio"><input type="radio" name="frecuencia" value="una" checked><span><b>Cuando me apetezca</b>Pido cada vez que quiero.</span></label>
+          <label class="opcion-radio"><input type="radio" name="frecuencia" value="quincenal"><span><b>Cada 15 días · −10 %</b>Te avisamos antes y puedes saltarte una semana.</span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="avisos" checked> Quiero recibir cada lunes por WhatsApp o correo lo que hemos cogido esta semana.</label>
+        <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="#contacto">política de privacidad</a>.</label>
+        <p class="error" id="error-registro" role="alert"></p>
+        <button class="btn btn-naranja btn-ancho" type="submit">Crear mi cuenta</button>
+      </form>
+
+      <form class="formulario" id="form-entrar" role="tabpanel" aria-labelledby="tab-entrar" hidden novalidate>
+        <p class="form-intro">Entra para ver tus pedidos y tu suscripción.</p>
+        <div class="campo"><label for="e-email">Correo electrónico</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="e-pass">Contraseña</label><input id="e-pass" name="pass" type="password" autocomplete="current-password" required></div>
+        <p class="error" id="error-entrar" role="alert"></p>
+        <button class="btn btn-verde btn-ancho" type="submit">Entrar</button>
+        <a class="enlace-suave" href="#form-entrar">¿Has olvidado tu contraseña?</a>
+      </form>
+    </div>
+
+    <div class="cuenta-panel" id="panel-usuario" hidden>
+      <div class="saludo-cuenta"><img src="img/simbolo.png" alt=""><div><p class="eyebrow">Mi cuenta</p><h2>Bon dia, <span id="u-nombre"></span></h2></div></div>
+      <div class="ficha-datos">
+        <div><span>Correo</span><b id="u-email"></b></div>
+        <div><span>Teléfono</span><b id="u-tel"></b></div>
+        <div><span>Dirección de entrega</span><b id="u-dir"></b></div>
+        <div><span>Forma de compra</span><b id="u-frec"></b></div>
+      </div>
+      <div class="proximo"><span class="eyebrow">Tu próxima cesta</span><b id="u-proxima">Aún no tienes pedidos en curso.</b><a class="btn btn-naranja" href="tienda.html">Ir a la tienda</a></div>
+      <button class="btn btn-borde" type="button" id="cerrar-sesion">Cerrar sesión</button>
+    </div>
+
+    <aside class="ventajas-cuenta" aria-label="Ventajas de tener cuenta">
+      <h2>Con tu cuenta…</h2>
+      <ul>
+        <li><b>Repites tu pedido</b> con un clic.</li>
+        <li><b>Gestionas la suscripción</b>: cambia la cesta o sáltate una semana.</li>
+        <li><b>Guardas tu dirección</b> y no la vuelves a escribir.</li>
+        <li><b>Te avisamos</b> de lo que sale del campo cada lunes.</li>
+      </ul>
+      <img class="foto" src="img/entrega.jpg" alt="Una mujer recibe en la puerta de casa una caja con naranjas y verdura">
+      <p class="nota-demo">Proyecto académico: la cuenta se guarda solo en este navegador, sin servidor, y la contraseña no se guarda en ningún sitio.</p>
+    </aside>
+
+  </div>
+</section>
+</main>
+
+<footer id="contacto" class="pie pie-v3">
+  <div class="wrap cols">
+    <div class="col">
+      <img class="logo-pie" src="img/logo_crema.png" alt="Cítrics i Hort de la Ribera">
+      <span>Algemesí ✦ Carlet (Valencia)</span>
+      <a href="tel:+34600000000">+34 600 00 00 00</a><a href="mailto:hola@citricsihort.es">hola@citricsihort.es</a>
+      <a class="btn btn-naranja" style="display:inline-block;margin-top:10px;color:#14261B" href="https://wa.me/34600000000" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+    <div class="col"><h4>Tienda</h4><a href="tienda.html?cat=citricos">Cítricos</a><a href="tienda.html?cat=caqui">Caqui</a><a href="tienda.html?cat=huerta">Huerta</a><a href="tienda.html?cat=temporada">Cestas mixtas</a><a href="tienda.html?cat=regalos">Regalos</a></div>
+    <div class="col"><h4>Nosotros</h4><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#historia">Nuestra historia</a><a href="blog.html">Blog y recetas</a><a href="fruterias.html">Para fruterías</a><a href="app.html">La app</a><a href="#contacto">Instagram y TikTok · @citricsihort</a></div>
+    <div class="col"><h4>Ayuda</h4><a href="index.html#preguntas">Envíos y entregas</a><a href="index.html#preguntas">Cambios y devoluciones</a><a href="index.html#preguntas">Preguntas frecuentes</a><a href="#contacto">Aviso legal y privacidad</a>
+      <div class="pagos" aria-label="Formas de pago"><span>Visa</span><span>Mastercard</span><span>Bizum</span><span>PayPal</span></div></div>
+  </div>
+  <div class="wrap legal">Proyecto académico · Práctica Final de Yanina Suárez · Marca y negocio ficticios.</div>
+</footer>
+
+<div class="cesta-fondo" id="cesta-fondo" aria-hidden="true">
+  <aside class="cesta-panel" role="dialog" aria-modal="true" aria-labelledby="cesta-titulo">
+    <div class="cesta-cabecera">
+      <h2 id="cesta-titulo">Mi cesta</h2>
+      <button class="cesta-cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar cesta">×</button>
+    </div>
+    <div class="cesta-aviso"><span class="aviso-sello">−10 %</span><p><strong>Oferta de la Ribera</strong>Llévate 2 cestas o más y te descontamos un 10 % en todo el pedido. No se acumula con la suscripción.</p></div>
+    <div class="cesta-lista" id="cesta-lista"></div>
+    <div class="cesta-pie">
+      <div class="cesta-ahorro" id="cesta-ahorro" hidden><span>Te ahorras con la oferta</span><span id="cesta-ahorro-valor">0,00 €</span></div>
+      <div class="cesta-total"><span>Total</span><span id="cesta-total">0,00 €</span></div>
+      <a class="btn btn-wa" id="pedir-cesta" href="https://wa.me/34600000000" rel="noopener" target="_blank">Hacer el pedido por WhatsApp</a>
+    </div>
+  </aside>
+</div>
+
+<script src="comun.js"></script>
+<script src="cesta.js"></script>
+<script src="cuenta.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda · Cítrics i Hort de la Ribera</title>
+<meta name="description" content="Compra online cestas de cítricos, caqui, huerta y regalos de la Ribera. Pedidos hasta el miércoles, reparto el viernes.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..700&family=DM+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="anuncio">Envío gratis en Valencia y su área<span class="extra">✦</span><span class="extra" style="color:inherit;margin:0">Recogido del árbol después de tu pedido</span><span>✦</span>Pedidos hasta el miércoles, reparto el viernes</div>
+<header class="cab">
+  <div class="cab-top">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="img/logo_horizontal.png" alt="Cítrics i Hort de la Ribera · Inicio"></a>
+      <form class="buscador" action="tienda.html" role="search">
+        <label class="sr" for="q" style="position:absolute;left:-9999px">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Busca naranjas, caqui, cestas…">
+        <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <div class="acciones">
+        <a class="accion" href="https://wa.me/34600000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="accion-texto">¿Dudas?<small>WhatsApp</small></span></a>
+        <a class="accion" href="cuenta.html" data-enlace-cuenta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="accion-texto">Mi cuenta</span></a>
+        <button class="accion accion-cesta" type="button" data-abrir-cesta aria-label="Abrir mi cesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-2 10H6z"/><path d="M9 10l3-6 3 6"/></svg><span class="burbuja" data-cesta-unidades>0</span><span class="total" data-cesta-total>0,00 €</span></button>
+        <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
+    </div>
+  </div>
+  <nav class="cab-nav" id="menu" aria-label="Menú principal">
+    <div class="wrap">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html" class="activo" aria-current="page">Tienda</a>
+      <a href="tienda.html?cat=citricos">Cítricos</a>
+      <a href="tienda.html?cat=caqui">Caqui</a>
+      <a href="tienda.html?cat=huerta">Huerta</a>
+      <a href="tienda.html?cat=temporada">Cestas mixtas</a>
+      <a href="tienda.html?cat=regalos">Regalos</a>
+      <a href="quienes-somos.html" class="sep">Quiénes somos</a>
+      <a href="blog.html">Blog</a>
+      <a href="app.html">La app</a>
+      <a href="fruterias.html">Para fruterías</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="tienda-intro">
+  <div class="wrap tienda-intro-grid">
+    <div class="texto">
+      <p class="miga"><a href="index.html">Inicio</a> › Tienda</p>
+      <h1>¿Qué hemos cogido esta semana?</h1>
+      <p class="intro">Elige tu cesta y el tamaño. La recogemos del árbol el miércoles, la preparamos a mano y llega a tu casa el viernes.</p>
+      <p class="aviso-busqueda" id="aviso-busqueda" hidden>Resultados para <b></b> · <a href="tienda.html">Ver todo</a></p>
+    </div>
+    <figure class="video-cesta"><video src="img/cesta.mp4" poster="img/cesta_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Unas manos llenan una caja de cartón con naranjas y caquis"></video><figcaption>Así preparamos tu cesta</figcaption></figure>
+  </div>
+</section>
+<section class="bloque" aria-label="Productos">
+  <div class="wrap" style="padding-top:28px">
+    <div class="barra-tienda">
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        <button type="button" data-cat="todos">Todo</button><button type="button" data-cat="citricos">Cítricos</button><button type="button" data-cat="caqui">Caqui</button><button type="button" data-cat="huerta">Huerta</button><button type="button" data-cat="temporada">Cestas mixtas</button><button type="button" data-cat="regalos">Regalos</button>
+      </div>
+      <div class="frecuencia" role="group" aria-label="Frecuencia de compra"><button type="button" data-sub="0" aria-pressed="true">Una vez</button><button type="button" data-sub="1" aria-pressed="false">Cada 15 días · −10 %</button></div>
+    </div>
+    <p class="resultado" id="resultado" aria-live="polite"></p>
+    <div class="productos" data-productos="todos"></div>
+    <p class="letra-pequena">Envío gratis en Valencia y su área metropolitana. Fuera de la provincia, suplemento de envío. La suscripción no se aplica a la Caja Navidad. Precios orientativos.</p>
+  </div>
+</section>
+<section class="ventajas" aria-label="Por qué comprarnos">
+  <div class="wrap">
+    <div class="ventaja"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><b>Envío gratis</b><span>En Valencia y su área</span></div></div>
+    <div class="ventaja"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 14 10"/></svg></span><div><b>Cosecha propia</b><span>De nuestros campos de la Ribera</span></div></div>
+    <div class="ventaja"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Recogido tras tu pedido</b><span>Del árbol a tu casa en 48 h</span></div></div>
+    <div class="ventaja"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Pago seguro</b><span>Tarjeta, Bizum o PayPal</span></div></div>
+  </div>
+</section>
+
+<section class="banda-app" aria-label="La app">
+  <div class="wrap">
+    <div class="texto"><p class="eyebrow">La app de Cítrics i Hort</p><h2>¿Mejor desde el móvil?</h2><p>Con la app repites tu pedido, sigues tu reparto y te enteras antes que nadie de lo que sale del campo.</p></div>
+    <div class="botones"><a class="btn btn-verde" href="app.html">Descargar la app</a><a class="btn btn-borde" href="https://wa.me/34600000000" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<footer id="contacto" class="pie pie-v3">
+  <div class="wrap cols">
+    <div class="col">
+      <img class="logo-pie" src="img/logo_crema.png" alt="Cítrics i Hort de la Ribera">
+      <span>Algemesí ✦ Carlet (Valencia)</span>
+      <a href="tel:+34600000000">+34 600 00 00 00</a><a href="mailto:hola@citricsihort.es">hola@citricsihort.es</a>
+      <a class="btn btn-naranja" style="display:inline-block;margin-top:10px;color:#14261B" href="https://wa.me/34600000000" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+    <div class="col"><h4>Tienda</h4><a href="tienda.html?cat=citricos">Cítricos</a><a href="tienda.html?cat=caqui">Caqui</a><a href="tienda.html?cat=huerta">Huerta</a><a href="tienda.html?cat=temporada">Cestas mixtas</a><a href="tienda.html?cat=regalos">Regalos</a></div>
+    <div class="col"><h4>Nosotros</h4><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#historia">Nuestra historia</a><a href="blog.html">Blog y recetas</a><a href="fruterias.html">Para fruterías</a><a href="app.html">La app</a><a href="#contacto">Instagram y TikTok · @citricsihort</a></div>
+    <div class="col"><h4>Ayuda</h4><a href="index.html#preguntas">Envíos y entregas</a><a href="index.html#preguntas">Cambios y devoluciones</a><a href="index.html#preguntas">Preguntas frecuentes</a><a href="#contacto">Aviso legal y privacidad</a>
+      <div class="pagos" aria-label="Formas de pago"><span>Visa</span><span>Mastercard</span><span>Bizum</span><span>PayPal</span></div></div>
+  </div>
+  <div class="wrap legal">Proyecto académico · Práctica Final de Yanina Suárez · Marca y negocio ficticios.</div>
+</footer>
+
+<div class="cesta-fondo" id="cesta-fondo" aria-hidden="true">
+  <aside class="cesta-panel" role="dialog" aria-modal="true" aria-labelledby="cesta-titulo">
+    <div class="cesta-cabecera">
+      <h2 id="cesta-titulo">Mi cesta</h2>
+      <button class="cesta-cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar cesta">×</button>
+    </div>
+    <div class="cesta-aviso"><span class="aviso-sello">−10 %</span><p><strong>Oferta de la Ribera</strong>Llévate 2 cestas o más y te descontamos un 10 % en todo el pedido. No se acumula con la suscripción.</p></div>
+    <div class="cesta-lista" id="cesta-lista"></div>
+    <div class="cesta-pie">
+      <div class="cesta-ahorro" id="cesta-ahorro" hidden><span>Te ahorras con la oferta</span><span id="cesta-ahorro-valor">0,00 €</span></div>
+      <div class="cesta-total"><span>Total</span><span id="cesta-total">0,00 €</span></div>
+      <a class="btn btn-wa" id="pedir-cesta" href="https://wa.me/34600000000" rel="noopener" target="_blank">Hacer el pedido por WhatsApp</a>
+    </div>
+  </aside>
+</div>
+
+<script src="comun.js"></script>
+<script src="cesta.js"></script>
+</body>
+</html>
