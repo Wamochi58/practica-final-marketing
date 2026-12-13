@@ -656,3 +656,6 @@ h1,h2,h3{overflow-wrap:break-word}
 .mercado-lista li{background:var(--melocoton-claro);color:var(--oxido-osc);font-weight:700;border-radius:999px;padding:8px 16px}
 @media (max-width:900px){.apa-hero .wrap{grid-template-columns:1fr}.apa-pasos{grid-template-columns:1fr 1fr}.app-galeria{grid-template-columns:1fr 1fr}.condiciones ul{columns:1}}
 @media (max-width:560px){.apa-pasos{grid-template-columns:1fr}}
+
+.precio-prod s.antes{font-family:var(--sans);font-size:17px;color:var(--suave);font-weight:500;margin-right:4px}
+.una-por-cliente{margin:0;font-size:14px;font-weight:700;color:var(--oxido);background:var(--melocoton-claro);border-radius:999px;padding:8px 14px}

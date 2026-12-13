@@ -1,7 +1,7 @@
 /* Cítrics i Hort de la Ribera · catálogo y cesta (proyecto académico) */
 (function(){
   var PRODUCTOS = [
-    { id: 'prueba', nombre: 'Cesta de prueba', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una cesta S de fruta y verdura para conocernos, sin compromiso. Si te gusta, te suscribes.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'Pruébala', selloNaranja: true, destacado: true, sub: false, sinOferta: true,
+    { id: 'prueba', nombre: 'Cesta de prueba', cat: 'temporada', catNombre: 'Cestas mixtas', desc: 'Una cesta S de fruta y verdura para conocernos, sin compromiso. Una por cliente, en tu primer pedido.', img: 'img/prod_temporada.jpg', alt: 'Caja con naranjas, mandarinas, caquis, limones y acelgas', sello: 'Pruébala · −3 €', selloNaranja: true, destacado: true, sub: false, sinOferta: true, unica: true, precioAntes: 18, etiqueta: 'primer pedido',
       tamanos: [{ id: 'S', label: 'S · 5 kg', precio: 15 }] },
     { id: 'citricos', nombre: 'Cesta de cítricos', cat: 'citricos', catNombre: 'Cítricos', desc: 'Naranja navelina y mandarina clemenules, para zumo y mesa.', img: 'img/prod_citricos.jpg', alt: 'Caja de cartón con naranjas y mandarinas con hojas', sello: 'En temporada', destacado: true, sub: true,
       tamanos: [{ id: '5', label: '5 kg', precio: 16 }, { id: '10', label: '10 kg', precio: 28 }, { id: '15', label: '15 kg', precio: 38 }] },
@@ -34,14 +34,14 @@
       '<div class="foto-prod"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy"><span class="sello-prod' + (p.selloNaranja ? ' naranja' : '') + '">' + p.sello + '</span></div>' +
       '<div class="cuerpo"><span class="cat">' + p.catNombre + '</span><h3>' + p.nombre + '</h3><p class="desc">' + p.desc + '</p>' + tams +
       '<p class="precio-prod"></p><p class="entrega">' + icoCamion + 'Recogido tras tu pedido · llega el viernes</p>' +
-      '<div class="compra"><div class="cantidad-sel"><button type="button" class="menos" aria-label="Quitar uno">−</button><output>1</output><button type="button" class="mas" aria-label="Añadir uno">+</button></div>' +
+      '<div class="compra">' + (p.unica ? '<p class="una-por-cliente">1 por cliente</p>' : '<div class="cantidad-sel"><button type="button" class="menos" aria-label="Quitar uno">−</button><output>1</output><button type="button" class="mas" aria-label="Añadir uno">+</button></div>') +
       '<button type="button" class="btn btn-verde anadir">Añadir</button></div></div></article>';
   }
   function pintarPrecio(card){
     var p = buscar(card.getAttribute('data-id'));
     var t = p.tamanos.filter(function(x){ return x.id === card.getAttribute('data-tam'); })[0];
     var etiqueta = p.etiqueta || (p.sub ? (estado.sub ? 'en suscripción' : 'una vez') : 'precio final');
-    card.querySelector('.precio-prod').innerHTML = fmt(precioUnidad(p, t)) + ' <small>' + etiqueta + '</small>';
+    card.querySelector('.precio-prod').innerHTML = (p.precioAntes ? '<s class="antes">' + fmt(p.precioAntes) + '</s> ' : '') + fmt(precioUnidad(p, t)) + ' <small>' + etiqueta + '</small>';
   }
   var contenedores = document.querySelectorAll('[data-productos]');
   contenedores.forEach(function(c){
@@ -64,8 +64,10 @@
     else if (e.target.closest('.menos')){ cant = Math.max(cant - 1, 1); card.setAttribute('data-cant', cant); out.textContent = cant; }
     else if (e.target.closest('.anadir')){
       var clave = card.getAttribute('data-id') + '|' + card.getAttribute('data-tam');
-      estado.lineas[clave] = (estado.lineas[clave] || 0) + cant;
-      card.setAttribute('data-cant', 1); out.textContent = 1;
+      var pa = buscar(card.getAttribute('data-id'));
+      if (pa.unica && estado.lineas[clave]){ aviso('Solo una cesta de prueba por cliente'); abrirCesta(); return; }
+      estado.lineas[clave] = pa.unica ? 1 : (estado.lineas[clave] || 0) + cant;
+      if (out){ card.setAttribute('data-cant', 1); out.textContent = 1; }
       pintarCesta(); aviso('Añadido a tu cesta'); abrirCesta();
     }
   });
@@ -120,7 +122,7 @@
         var precioHtml = conOferta ? '<span class="precio-item"><s>' + fmt(normal) + '</s><b>' + fmt(final) + '</b></span>' : '<span class="precio-item">' + fmt(final) + '</span>';
         var nombre = p.nombre + (p.tamanos.length > 1 ? ' · ' + t.label : '');
         return '<div class="cesta-item' + (conOferta ? ' con-oferta' : '') + '" data-clave="' + clave + '"><strong>' + nombre + '</strong>' + precioHtml +
-          '<span class="cantidad">Cantidad: ' + cant + (p.sub && estado.sub ? ' · en suscripción' : '') + '</span>' +
+          '<span class="cantidad">Cantidad: ' + cant + (p.sub && estado.sub ? ' · en suscripción' : '') + (p.unica ? ' · solo en tu primer pedido' : '') + '</span>' +
           '<div class="cesta-controles"><button type="button" class="quitar-uno" aria-label="Quitar una unidad de ' + nombre + '">−</button><button type="button" class="agregar-uno" aria-label="Añadir una unidad de ' + nombre + '">+</button><button type="button" class="eliminar" aria-label="Eliminar ' + nombre + ' de la cesta">Eliminar</button></div></div>';
       }).join('');
       var bloque;
@@ -144,7 +146,7 @@
     var item = e.target.closest('.cesta-item'); if (!item) return;
     var clave = item.getAttribute('data-clave');
     if (e.target.classList.contains('quitar-uno')){ estado.lineas[clave]--; if (estado.lineas[clave] < 1) delete estado.lineas[clave]; }
-    if (e.target.classList.contains('agregar-uno')){ estado.lineas[clave]++; }
+    if (e.target.classList.contains('agregar-uno')){ if (buscar(clave.split('|')[0]).unica){ aviso('Solo una cesta de prueba por cliente'); return; } estado.lineas[clave]++; }
     if (e.target.classList.contains('eliminar')){ delete estado.lineas[clave]; }
     pintarCesta();
   });
