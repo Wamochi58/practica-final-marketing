@@ -670,3 +670,14 @@ h1,h2,h3{overflow-wrap:break-word}
 /* Pantallas grandes: la web se ensancha */
 @media (min-width:1500px){.wrap{max-width:1440px}}
 @media (min-width:1800px){.wrap{max-width:1640px}}
+
+/* Dónde estamos */
+.ubicacion{padding:80px 0;background:var(--papel);border-top:1px solid var(--borde)}
+.ubicacion-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.ubicacion h2{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}
+.ubi-datos{list-style:none;padding:0;margin:20px 0 24px;display:flex;flex-direction:column;gap:14px}
+.ubi-datos li{border-left:4px solid var(--naranja);padding-left:14px}
+.ubi-datos b{display:block;color:var(--verde-osc)}
+.ubi-mapa{border-radius:24px;overflow:hidden;border:8px solid var(--verde-osc);aspect-ratio:4/3;background:#DCE8DF}
+.ubi-mapa iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:900px){.ubicacion-grid{grid-template-columns:1fr}}
