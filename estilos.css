@@ -666,3 +666,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .regalos-empresas{background:var(--papel);border:2px solid var(--naranja);border-radius:20px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:36px}
 .regalos-empresas p{margin:0;max-width:640px}
 @media (max-width:600px){.sello-promo{width:72px;height:72px;font-size:18px;top:-10px;left:-6px}}
+
+/* Pantallas grandes: la web se ensancha */
+@media (min-width:1500px){.wrap{max-width:1440px}}
+@media (min-width:1800px){.wrap{max-width:1640px}}
